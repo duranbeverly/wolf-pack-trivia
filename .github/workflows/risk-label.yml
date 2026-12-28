@@ -2,12 +2,15 @@ name: Risk label
 
 # Stage 5 risk assessment, kept deterministic: labels each PR low, standard or high
 # from the files it changes, using the rule in docs/ARCHITECTURE.md.
+# pull_request (not pull_request_target): PRs here come from branches in this repo,
+# which get a write token. Fork PRs get a read-only token and simply skip labelling.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
   pull-requests: write
+  issues: write
 
 jobs:
   label:
