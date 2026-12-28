@@ -28,7 +28,17 @@ graph LR
 | Staging | `staging` (the repo's default branch, so PRs target it) | Vercel branch URL for `staging` | Full QA Wolf suite with AI investigation on each deploy |
 | Production | `main` (Vercel's production branch) | Production URL | Smart Smoke after each deploy |
 
-Vercel's free plan has no custom environments (Pro only), so Staging is the `staging` branch's own preview URL. Vercel posts a GitHub deployment status for every preview and production deploy, which is what QA Wolf's deployment triggers listen for. Preview protection (Vercel Authentication) must be off so QA Wolf's runners can load preview URLs; the app has nothing private.
+Vercel's free plan has no custom environments (Pro only), so Staging is the `staging` branch's own preview URL.
+
+**Vercel project settings the pipeline depends on** (Settings in the Vercel project):
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Environments › Production › Branch | `main` | Vercel defaults to the repo's default branch, which is `staging`. Left alone, every merge to staging would go straight to production. |
+| Deployment Protection › Vercel Authentication | Off | QA Wolf's runners must load preview and staging URLs without a Vercel login. The app has nothing private. |
+| Git › `deployment_status` Events | On | Off by default for new projects. QA Wolf's deployment triggers listen for these GitHub events; without them only a commit status is posted and no tests start. |
+
+**GitHub branch protection** on `staging` and `main`: a pull request is required (no approvals needed, so the owner can merge their own), the CI check must pass, and the rules apply to admins too.
 
 ## Validation on every PR
 
