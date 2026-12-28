@@ -1,0 +1,78 @@
+name: Report deploys to QA Wolf
+
+# Vercel tells GitHub each time a deploy finishes (a "deployment_status" event).
+# This workflow hears that, works out whether the deploy was staging or a
+# pull request preview, and tells QA Wolf. QA Wolf's loops then start the runs.
+#
+# Needs, set once in the repo (never committed):
+#   secret   QAWOLF_API_KEY        gh secret set QAWOLF_API_KEY
+#   variable QAWOLF_WORKSPACE_ID   gh variable set QAWOLF_WORKSPACE_ID
+
+on: deployment_status
+
+permissions:
+  contents: read
+  deployments: read
+  pull-requests: read
+
+jobs:
+  report:
+    # Only finished deploys. Production is left out: it gets its own loop later.
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Work out what was deployed
+        id: what
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha }}
+        run: |
+          staging_sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/staging" --jq .commit.sha)
+          if [ "$SHA" = "$staging_sha" ]; then
+            echo "kind=staging" >> "$GITHUB_OUTPUT"
+            echo "This deploy is staging."
+            exit 0
+          fi
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq "[.[] | select(.state == \"open\" and .head.sha == \"$SHA\")][0] | \"\(.number) \(.head.ref)\"")
+          if [ -n "$pr" ] && [ "$pr" != "null null" ]; then
+            echo "kind=preview" >> "$GITHUB_OUTPUT"
+            echo "pr=${pr%% *}" >> "$GITHUB_OUTPUT"
+            echo "branch=${pr#* }" >> "$GITHUB_OUTPUT"
+            echo "This deploy is the preview for pull request #${pr%% *}."
+          else
+            echo "kind=skip" >> "$GITHUB_OUTPUT"
+            echo "Not staging and no open pull request has this commit as its head. Nothing to report."
+          fi
+
+      - name: Report the pull request preview
+        if: steps.what.outputs.kind == 'preview'
+        uses: qawolf/notify-qawolf-on-deploy-action@v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          qawolf-api-key: ${{ secrets.QAWOLF_API_KEY }}
+          workspace-id: ${{ vars.QAWOLF_WORKSPACE_ID }}
+          # One environment per pull request, copied from Staging. The PR loop matches pr-*.
+          environment: pr-${{ steps.what.outputs.pr }}
+          ephemeral-environment: true
+          base-environment: Staging
+          deployment-url: ${{ github.event.deployment_status.environment_url }}
+          pull-request-number: ${{ steps.what.outputs.pr }}
+          branch: ${{ steps.what.outputs.branch }}
+          sha: ${{ github.event.deployment.sha }}
+          changes: pull-request
+
+      - name: Report the staging deploy
+        if: steps.what.outputs.kind == 'staging'
+        uses: qawolf/notify-qawolf-on-deploy-action@v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          qawolf-api-key: ${{ secrets.QAWOLF_API_KEY }}
+          workspace-id: ${{ vars.QAWOLF_WORKSPACE_ID }}
+          environment: Staging
+          deployment-url: https://wolf-pack-trivia-git-staging-bev-me.vercel.app
+          branch: staging
+          sha: ${{ github.event.deployment.sha }}
+          changes: since-last-deploy
