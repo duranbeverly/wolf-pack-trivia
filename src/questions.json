@@ -1,0 +1,242 @@
+[
+  {
+    "id": "wolf-pack-name",
+    "category": "wolves",
+    "question": "What is a group of wolves called?",
+    "choices": ["A pack", "A herd", "A pride", "A colony"],
+    "answer": 0,
+    "explain": "Wolves live and hunt in packs. Most packs are a family: two parents and their pups from the last few years."
+  },
+  {
+    "id": "wolf-largest",
+    "category": "wolves",
+    "question": "Which is the largest wild member of the dog family?",
+    "choices": ["Coyote", "Gray wolf", "Red fox", "Dingo"],
+    "answer": 1,
+    "explain": "The gray wolf is the largest wild canid. Big males can weigh more than 50 kg (about 110 lb)."
+  },
+  {
+    "id": "wolf-yellowstone",
+    "category": "wolves",
+    "question": "In which year were gray wolves brought back to Yellowstone National Park?",
+    "choices": ["1972", "1985", "1995", "2005"],
+    "answer": 2,
+    "explain": "Wolves were reintroduced to Yellowstone in 1995, about 70 years after the last pack there was killed."
+  },
+  {
+    "id": "wolf-pups",
+    "category": "wolves",
+    "question": "What are wolf pups like when they are born?",
+    "choices": ["Able to run within an hour", "Blind and deaf", "Already hunting with the pack", "Born with adult teeth"],
+    "answer": 1,
+    "explain": "Pups are born blind and deaf and stay in the den for their first weeks while the pack brings food."
+  },
+  {
+    "id": "wolf-howl",
+    "category": "wolves",
+    "question": "Why do wolves howl?",
+    "choices": ["Only to scare off prey", "To talk to the pack and mark their territory", "Because they see the moon", "Only when they are hurt"],
+    "answer": 1,
+    "explain": "A howl helps scattered pack members find each other and warns other packs to keep away. The moon has nothing to do with it."
+  },
+  {
+    "id": "wolf-red",
+    "category": "wolves",
+    "question": "Which wolf is one of the most endangered in the world?",
+    "choices": ["Arctic wolf", "Gray wolf", "Red wolf", "Eurasian wolf"],
+    "answer": 2,
+    "explain": "The red wolf of the southeastern United States is critically endangered, with only a small wild population left."
+  },
+  {
+    "id": "wolf-diet",
+    "category": "wolves",
+    "question": "What do gray wolves mostly hunt?",
+    "choices": ["Fish", "Large hoofed animals like elk and deer", "Insects", "Mostly fruit"],
+    "answer": 1,
+    "explain": "Gray wolves mostly hunt large hoofed animals such as elk, deer, moose and bison, working together as a pack."
+  },
+  {
+    "id": "wolf-ethiopian",
+    "category": "wolves",
+    "question": "What does the Ethiopian wolf mostly eat?",
+    "choices": ["Rodents", "Zebras", "Fish", "Birds' eggs"],
+    "answer": 0,
+    "explain": "Ethiopian wolves live in the highlands of Ethiopia and mostly hunt rodents such as mole rats, usually alone."
+  },
+  {
+    "id": "wolf-pack-size",
+    "category": "wolves",
+    "question": "How many wolves are in a typical pack?",
+    "choices": ["2", "About 5 to 10", "About 50", "More than 100"],
+    "answer": 1,
+    "explain": "Most packs have somewhere around 5 to 10 wolves, though some grow much larger."
+  },
+  {
+    "id": "wolf-dogs",
+    "category": "wolves",
+    "question": "Pet dogs are descended from which animal?",
+    "choices": ["Foxes", "Jackals", "Wolves", "Hyenas"],
+    "answer": 2,
+    "explain": "Dogs were domesticated from an ancient population of wolves, many thousands of years ago."
+  },
+  {
+    "id": "bug-moth",
+    "category": "bugs",
+    "question": "In 1947, what was found stuck inside the Harvard Mark II computer and taped into its logbook?",
+    "choices": ["A mouse", "A moth", "A spider", "A beetle"],
+    "answer": 1,
+    "explain": "Operators found a moth in a relay and logged it as the \"first actual case of bug being found\". Engineers already used \"bug\" for faults, which is why the note was funny."
+  },
+  {
+    "id": "bug-legs",
+    "category": "bugs",
+    "question": "How many legs does an adult insect have?",
+    "choices": ["4", "6", "8", "10"],
+    "answer": 1,
+    "explain": "Every adult insect has six legs and three body parts: head, thorax and abdomen."
+  },
+  {
+    "id": "bug-spider",
+    "category": "bugs",
+    "question": "Is a spider an insect?",
+    "choices": ["Yes, it is a large insect", "No, it is an arachnid", "Only some spiders are", "Yes, but only the babies"],
+    "answer": 1,
+    "explain": "Spiders are arachnids: eight legs and two body parts. Their relatives include scorpions, ticks and mites."
+  },
+  {
+    "id": "bug-firefly",
+    "category": "bugs",
+    "question": "What kind of insect is a firefly?",
+    "choices": ["A fly", "A beetle", "A moth", "A wasp"],
+    "answer": 1,
+    "explain": "Despite the name, fireflies are beetles. They make light with a chemical reaction in their abdomen."
+  },
+  {
+    "id": "bug-beetles",
+    "category": "bugs",
+    "question": "Which group of insects has the most known species?",
+    "choices": ["Ants", "Butterflies", "Beetles", "Bees"],
+    "answer": 2,
+    "explain": "Beetles win easily: there are more than 350,000 described species."
+  },
+  {
+    "id": "bug-y2k",
+    "category": "bugs",
+    "question": "What caused the Y2K bug?",
+    "choices": ["Computers storing years with only two digits", "A virus that spread on New Year's Eve", "Clocks running too fast", "Too many people online at midnight"],
+    "answer": 0,
+    "explain": "Many systems saved years as two digits, so 2000 looked like 1900. Teams spent years fixing it before the date arrived."
+  },
+  {
+    "id": "bug-mars",
+    "category": "bugs",
+    "question": "Why was NASA's Mars Climate Orbiter lost in 1999?",
+    "choices": ["A meteor hit it", "One team used imperial units and another used metric", "It ran out of fuel", "Its antenna froze"],
+    "answer": 1,
+    "explain": "One piece of software reported thrust in pound-force seconds while another expected newton-seconds. The orbiter came in too low."
+  },
+  {
+    "id": "bug-ariane",
+    "category": "bugs",
+    "question": "The Ariane 5 rocket broke apart on its first flight in 1996. What went wrong in its software?",
+    "choices": ["A number too big for its variable caused an overflow", "Someone deleted the flight plan", "The clock was set to the wrong time zone", "A test was left switched on"],
+    "answer": 0,
+    "explain": "A 64-bit value was converted into a 16-bit integer that could not hold it. The error shut down the guidance system."
+  },
+  {
+    "id": "bug-heisenbug",
+    "category": "bugs",
+    "question": "What is a \"Heisenbug\"?",
+    "choices": ["A bug found only in physics software", "A bug that changes or disappears when you try to study it", "A bug that causes a crash every hour", "A bug in a database"],
+    "answer": 1,
+    "explain": "Heisenbugs hide when you add logging or a debugger, often because the timing changes. They are a classic source of flaky tests."
+  },
+  {
+    "id": "bug-off-by-one",
+    "category": "bugs",
+    "question": "What is an \"off-by-one\" error?",
+    "choices": ["A typo in a variable name", "A loop or count that is one too many or one too few", "A server that is one version behind", "A button placed one pixel off"],
+    "answer": 1,
+    "explain": "Off-by-one errors usually come from mixing up < and <=, or counting from 0 versus 1. They are among the most common bugs."
+  },
+  {
+    "id": "qa-smoke",
+    "category": "qa",
+    "question": "What is a smoke test?",
+    "choices": ["A test that checks the app under heavy load", "A quick check that the most important features still work", "A test of the fire alarm", "A test that runs once a year"],
+    "answer": 1,
+    "explain": "Smoke tests run fast and cover the paths that matter most, so a broken build is caught before deeper testing."
+  },
+  {
+    "id": "qa-flaky",
+    "category": "qa",
+    "question": "What makes a test \"flaky\"?",
+    "choices": ["It is very slow", "It sometimes passes and sometimes fails on the same code", "It tests too many things", "It was written by a new engineer"],
+    "answer": 1,
+    "explain": "A flaky test fails without any change to the code, often because of timing or shared data. It teaches people to ignore failures, so it is worth fixing fast."
+  },
+  {
+    "id": "qa-regression",
+    "category": "qa",
+    "question": "What is a regression?",
+    "choices": ["A new feature", "Something that used to work and breaks after a change", "A test that runs backwards", "A slower release schedule"],
+    "answer": 1,
+    "explain": "Regressions are why teams rerun tests on every change: the new code works, but it quietly broke something old."
+  },
+  {
+    "id": "qa-e2e",
+    "category": "qa",
+    "question": "What does an end-to-end (E2E) test check?",
+    "choices": ["One function on its own", "A whole user journey through the real app", "Only the database", "How the code is formatted"],
+    "answer": 1,
+    "explain": "E2E tests act like a real user, for example signing up and checking out, across the UI, the backend and everything in between."
+  },
+  {
+    "id": "qa-preview",
+    "category": "qa",
+    "question": "What is a preview environment?",
+    "choices": ["A slideshow of the release notes", "A temporary copy of the app built from a pull request", "The production site", "A developer's laptop"],
+    "answer": 1,
+    "explain": "Preview environments let reviewers and tests try a change before it is merged, so problems show up on the pull request."
+  },
+  {
+    "id": "qa-selector",
+    "category": "qa",
+    "question": "In a browser test, what is a selector?",
+    "choices": ["The person who picks which tests to run", "The way a test finds an element on the page", "A setting for the browser's language", "A menu in the test report"],
+    "answer": 1,
+    "explain": "Selectors tell the test which button or field to use. Stable ones, like a role and its label, break far less often than ones tied to layout."
+  },
+  {
+    "id": "qa-shift-left",
+    "category": "qa",
+    "question": "What does \"shift left\" mean in testing?",
+    "choices": ["Testing earlier in development", "Moving the test team to another office", "Only testing the left side of the screen", "Testing after the release"],
+    "answer": 0,
+    "explain": "On a timeline from idea to release, earlier is to the left. Bugs found earlier are cheaper and faster to fix."
+  },
+  {
+    "id": "ai-investigate",
+    "category": "qa",
+    "question": "When an AI agent investigates a failed test, what is it mainly trying to decide?",
+    "choices": ["Who wrote the test", "Whether it is a real bug, a test that needs updating, or a one-off flake", "How to delete the test", "Which browser is fastest"],
+    "answer": 1,
+    "explain": "A failure only helps if you know its cause. Sorting real bugs from test problems and flakes is the first job of any investigation, human or AI."
+  },
+  {
+    "id": "ai-expected",
+    "category": "qa",
+    "question": "Why should every test spell out its expected result?",
+    "choices": ["It makes the test run faster", "So a person or an AI agent can tell a real bug from an intended change", "It is only needed for unit tests", "So the report has more text"],
+    "answer": 1,
+    "explain": "If the test says what should happen, anyone reviewing a failure, including an agent, can judge whether the app or the test is wrong."
+  },
+  {
+    "id": "ai-review-fix",
+    "category": "qa",
+    "question": "An AI agent proposes a fix for a failing test. What is the best next step?",
+    "choices": ["Merge it right away", "Check the evidence, such as the diff and a passing run, before accepting it", "Delete the test instead", "Ask the agent to try again without looking"],
+    "answer": 1,
+    "explain": "Agents are fast, but a fix can hide a real bug, for example by loosening an assertion. Review the change and the run that proves it."
+  }
+]

@@ -1,0 +1,35 @@
+name: Risk label
+
+# Stage 5 risk assessment, kept deterministic: labels each PR low, standard or high
+# from the files it changes, using the rule in docs/ARCHITECTURE.md.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const number = context.payload.pull_request.number;
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: number });
+            const paths = files.map((f) => f.filename);
+            const high = paths.some((p) => p.startsWith(".github/") || p === "vercel.json");
+            const low = paths.every((p) =>
+              p === "src/questions.json" || p.endsWith(".css") || p.endsWith(".md") || p.endsWith(".test.ts") || p.startsWith("public/"));
+            const risk = high ? "risk: high" : low ? "risk: low" : "risk: standard";
+            const all = ["risk: low", "risk: standard", "risk: high"];
+            const current = context.payload.pull_request.labels.map((l) => l.name);
+            for (const name of current.filter((n) => all.includes(n) && n !== risk)) {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name });
+            }
+            if (!current.includes(risk)) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [risk] });
+            }
+            core.info(`${risk} (${paths.length} files)`);
