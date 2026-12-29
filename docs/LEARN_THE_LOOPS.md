@@ -156,6 +156,28 @@ Try **draft vs ready**: open the next PR with `gh pr create --draft`. The deploy
 
 ---
 
+## Where QA Wolf's results show up on GitHub
+
+QA Wolf posts results in different places depending on what was deployed. Know all three, because clients will ask "where do I see it?"
+
+| What was tested | Where on GitHub | What you see |
+| --- | --- | --- |
+| **A pull request's preview** (loop A) | The PR page. Scroll to the **comment from QA Wolf** and the **checks box** above the Merge button | The full comment: pass/fail table, which flows ran and why, UAT verdict with screenshot and **video**, investigation status ("1 failure pending investigation"). The checks are **QA Wolf Test Run** (the run itself) and **QA Wolf Test Results** (the verdict the merge gate reads) |
+| **A staging deploy** (loop B) | No PR comment, because the deploy belongs to no open PR. The results are **checks on the staging commit** | Status icon only: 🟡 running, ✅ passed, ❌ failed. Click it to see QA Wolf Test Run / Results. **Details** opens the run in QA Wolf, where the rich report lives |
+| **A release PR** (`staging` → `main`) | The release PR's checks box | The checks from the staging commit it carries, so it can only merge once staging passed |
+
+**How to find a staging commit's checks:**
+
+1. Open the repo's **Code** tab. Check that the branch picker (top left, above the files) says `staging`. It's the default branch, so it usually does.
+2. Look at the bar just above the file list: it shows the latest commit's message, a **status icon** (🟡/✅/❌) and, on the right, a **clock icon with "N Commits"**. That's the commit history link. GitHub has no button named "Commits" on the main page.
+3. Click the **status icon** (or the count next to it, such as **4/5**, meaning 4 of 5 checks passed) to open a box listing every check. A ❌ next to **QA Wolf Test Results** means the staging run found a problem. Click it or click **N Commits** for the history, where every commit has its own icon.
+4. To reach the run in QA Wolf from a check, open the check and click **View more details on QA Wolf Code**. It's a small link, and the check page itself is nearly empty. On a PR, the **Run details** link in QA Wolf's comment is easier.
+5. Or go straight to a commit: `github.com/<owner>/<repo>/commit/<sha>`. The checks are at the top of the page.
+
+> Screenshot spots for the training doc: (1) a PR's QA Wolf comment with the video, (2) the PR checks box while "pending investigation", (3) the staging commit's status icon opened to show the two QA Wolf checks.
+
+---
+
 ## Lesson 2b · Open pull requests the ways clients do
 
 Clients don't all work the same way, and each way leaves different clues when something goes wrong. Open one small PR (a question's `explain` text, say) each way, and fill in the last column yourself.
