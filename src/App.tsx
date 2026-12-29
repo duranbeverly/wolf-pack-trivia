@@ -58,7 +58,7 @@ export default function App() {
       if (answered || !question) return;
       setPicked(choice);
       const correct = isCorrect(question, choice);
-      if (correct && !isLast) setScore((s) => s + 1);
+      if (correct) setScore((s) => s + 1);
       setStreak((s) => nextStreak(s, correct));
     },
     [answered, question],
