@@ -234,6 +234,10 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.streak {
+  font-variant-numeric: tabular-nums;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

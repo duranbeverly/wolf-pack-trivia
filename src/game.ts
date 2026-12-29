@@ -77,6 +77,11 @@ export function isCorrect(question: Question, choice: number): boolean {
   return question.answer === choice;
 }
 
+/** Right answers in a row: up one on a correct pick, back to 0 on a wrong one. */
+export function nextStreak(streak: number, correct: boolean): number {
+  return correct ? streak + 1 : 0;
+}
+
 export function scoreMessage(score: number, total: number): string {
   const ratio = total === 0 ? 0 : score / total;
   if (ratio === 1) return "Alpha of the pack. A perfect round!";

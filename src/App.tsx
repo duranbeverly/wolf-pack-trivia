@@ -6,6 +6,7 @@ import {
   type Question,
   buildRound,
   isCorrect,
+  nextStreak,
   readBest,
   saveBest,
   scoreMessage,
@@ -32,6 +33,7 @@ export default function App() {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(() => readBest(safeStorage()));
   const [newBest, setNewBest] = useState(false);
 
@@ -41,6 +43,7 @@ export default function App() {
     setIndex(0);
     setPicked(null);
     setScore(0);
+    setStreak(0);
     setNewBest(false);
     setScreen("playing");
   }, [category, urlSeed]);
@@ -54,7 +57,9 @@ export default function App() {
     (choice: number) => {
       if (answered || !question) return;
       setPicked(choice);
-      if (isCorrect(question, choice)) setScore((s) => s + 1);
+      const correct = isCorrect(question, choice);
+      if (correct) setScore((s) => s + 1);
+      setStreak((s) => nextStreak(s, correct));
     },
     [answered, question],
   );
@@ -138,6 +143,9 @@ export default function App() {
               <span className="muted score-live" data-testid="live-score">
                 Score {score}
               </span>
+              <span className="muted streak" data-testid="streak">
+                Streak {streak}
+              </span>
             </div>
             <div className="bar" aria-hidden="true">
               <div className="bar-fill" style={{ width: `${((index + (answered ? 1 : 0)) / round.length) * 100}%` }} />
@@ -209,7 +217,7 @@ export default function App() {
             )}
             <div className="actions center">
               <button className="btn primary" onClick={start} data-testid="play-again">
-                Play again
+                Play another round
               </button>
               <button className="btn" onClick={() => setScreen("start")} data-testid="change-topic">
                 Change topic
