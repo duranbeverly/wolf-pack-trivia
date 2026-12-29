@@ -22,6 +22,26 @@ Three things must line up for a run to start. Most problems are one of these:
 | Environment | QA Wolf › Environments | `pr-<number>` for previews, `Staging` for staging |
 | Loop | QA Wolf › Loops | Its environment pattern matches the name above, and its other filters pass |
 
+**Where the workflow file came from**
+
+`.github/workflows/qawolf-deploy.yml` is two parts:
+
+| Part | Source | Can a client copy it? |
+| --- | --- | --- |
+| The `uses: qawolf/notify-qawolf-on-deploy-action@v3` steps | **QA Wolf's official GitHub Action**, [github.com/qawolf/notify-qawolf-on-deploy-action](https://github.com/qawolf/notify-qawolf-on-deploy-action). Its inputs (`qawolf-api-key`, `workspace-id`, `environment`, `ephemeral-environment`, `base-environment`, `changes`, and so on) are listed in that repo's `action.yml`. QA Wolf's trigger setup guidance says which ones to use for per-PR previews. | Yes. Same for every client on GitHub. |
+| Everything around it: `on: deployment_status`, the "Work out what was deployed" step, the staging URL | **Written for this repo.** Vercel calls every non-production deploy "Preview", so this step works out "staging or which PR?" before calling QA Wolf's action. | No. It depends on their host (Vercel, Netlify, their own CI), their branch names and their URLs. |
+
+**Exercise: find the snippet yourself.** Don't copy ours. Every FDE should know where the official one lives:
+
+1. Open the QA Wolf docs page **[Deployment testing › GitHub Actions](https://docs.qawolf.com/deployment-testing/github-actions)**. It has the copy-paste YAML (`notify-qawolf-on-deploy-action@v3`, plus an optional `wait-for-verdict-action@v1` gate that blocks a release on the result). Its neighbours **[PR testing](https://docs.qawolf.com/deployment-testing/pr-testing)** and **[Loops › Deployments](https://docs.qawolf.com/loops/deployments)** cover previews and loops.
+2. Compare it with `.github/workflows/qawolf-deploy.yml`. What did we keep, what did we add, and why? (The docs example runs inside the job that deploys. Our deploys happen in Vercel, outside GitHub Actions, so we listen for `deployment_status` instead.)
+3. Avoid the old pages. Anything under **Legacy triggers** uses `@v1`/`@v2`, which only reach legacy triggers. Loops never see those reports.
+4. The full list of inputs is in the action's own README: [github.com/qawolf/notify-qawolf-on-deploy-action](https://github.com/qawolf/notify-qawolf-on-deploy-action).
+
+> The docs store the workspace id as a *secret* (`secrets.QAWOLF_WORKSPACE_ID`). We used a *variable* (`vars.QAWOLF_WORKSPACE_ID`) because it isn't secret. Both work, but the YAML has to match whichever one you created.
+
+**Where it lives:** `.github/workflows/` at the root of the repo. GitHub only runs workflow files from that folder, and any `.yml` there is picked up on its own, with no registering. This repo's other two workflows sit beside it: `ci.yml` (typecheck, test, build) and `risk-label.yml`.
+
 **Words you'll see**
 
 | Term | Plain meaning | Here |
@@ -101,7 +121,9 @@ Watch, in this order:
 
 1. **PR › Checks:** "Typecheck, test, build" turns green, and the risk label says **high**, because it touches `.github/`.
 2. **PR › the Vercel comment:** the preview link appears.
-3. **No QA Wolf run yet.** That's expected. GitHub runs `deployment_status` workflows from the default branch (`staging`), and the new workflow isn't there until you merge. Remember this one: it catches people out.
+3. **No QA Wolf run for this PR.** Two reasons, and both catch people out:
+   - Vercel finished the preview *before* the PR was opened (push first, PR second). When the report step ran, no open PR had that commit, so it logged "Nothing to report".
+   - Even with a report, the PR loop only runs once the API key secret is real. See the quiz.
 
 Merge it (Lesson 2). After that, every new pull request runs the full chain. To see it:
 
@@ -153,6 +175,29 @@ Clients don't all work the same way, and each way leaves different clues when so
 3. Did the deploy get reported? Look at the "Report deploys to QA Wolf" Action run for that commit.
 4. Under what name? Look at QA Wolf › Environments for `pr-N`.
 5. Did a loop match it? Look at the deploy's loop evaluations. Usually it's the pattern, the PR status or a paused loop.
+
+---
+
+## Quiz · Check yourself
+
+Answers are under each question. Cover them up first.
+
+1. **You push the branch that adds `qawolf-deploy.yml` and open the PR. Does a QA Wolf run start for that PR?**
+   <details><summary>Answer</summary>No. The preview usually finishes before the PR exists, so the workflow finds no open PR and reports nothing. Look in Actions › "Report deploys to QA Wolf" for <code>Nothing to report</code>. This happened on PR #6.</details>
+2. **`gh pr create --web` finished without errors. Is the PR open?**
+   <details><summary>Answer</summary>Not yet. <code>--web</code> only opens the form, and you still have to click <b>Create pull request</b>. Check with <code>gh pr list</code>.</details>
+3. **You merged to `staging`, and the Action run for the staging deploy is red: <code>'qawolf-api-key' input is required</code>. What's wrong?**
+   <details><summary>Answer</summary>The secret is empty. A bare <code>! gh secret set …</code> from the Claude Code prompt can't ask for a value, so it saves an empty secret. Re-save it with <code>pbpaste |</code> or on GitHub's Settings page, then <b>Re-run jobs</b>. <code>gh secret list</code> shows when it was last saved, so check the time changed.</details>
+3b. **You re-saved the key, re-ran the job, and still get <code>401 Unauthorized: invalid access token</code>. In the log, <code>workspace-id:</code> now shows as <code>***</code>. What happened?**
+   <details><summary>Answer</summary>The secret holds the workspace ID, not the key. GitHub hides any secret's value wherever it appears in a log. The workspace ID is a plain variable, so it should show in full. If it's hidden, a secret contains it. The API keys page has a "Copy workspace ID" button right next to the key, which makes this an easy mix-up. Copy the key itself, save it, and re-run.</details>
+4. **Is merging to `staging` the same as deploying staging?**
+   <details><summary>Answer</summary>No. A merge moves the code, and a deploy is Vercel putting it live a minute or two later. Loop B listens for the deploy. A failed build means no deploy, so no run.</details>
+5. **A client's PR is open but QA Wolf never ran. It's marked Draft. Why?**
+   <details><summary>Answer</summary>Loop A only runs for PRs that are Ready for review. Click <b>Ready for review</b>, and the newest preview gets tested.</details>
+6. **Why does loop A use "Pull request previews" and not "Pull request"?**
+   <details><summary>Answer</summary>Previews wait for the PR's own site and test the new code. "Pull request" starts on GitHub events against a fixed environment (Staging), so it tests old code and can pass on a broken PR.</details>
+7. **Loop B has "Pull request status: Ready for review" set. What happens?**
+   <details><summary>Answer</summary>It never runs. Staging deploys carry no PR, and that filter never matches a deploy without one.</details>
 
 ---
 
