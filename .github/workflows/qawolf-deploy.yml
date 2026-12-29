@@ -8,7 +8,8 @@ name: Report deploys to QA Wolf
 #                      finished for its head commit. This covers "push first, open the PR second",
 #                      where the deploy finished before any PR existed.
 # When both fire for the same deploy, they send the same deployment-id, and QA Wolf only starts runs
-# on the first success report, so nothing runs twice.
+# on the first success report, so nothing runs twice. The id ends in the run attempt, so
+# "Re-run jobs" in GitHub counts as a new deploy and starts runs again (the way to retry).
 #
 # Needs, set once in the repo (never committed):
 #   secret   QAWOLF_API_KEY        gh secret set QAWOLF_API_KEY
@@ -98,8 +99,8 @@ jobs:
           ephemeral-environment: true
           base-environment: Staging
           deployment-url: ${{ steps.what.outputs.url }}
-          # The same id from either event, so one deploy starts runs once.
-          deployment-id: github-deployment-${{ steps.what.outputs.dep }}
+          # The same id from either event, so one deploy starts runs once; a re-run gets a new id.
+          deployment-id: github-deployment-${{ steps.what.outputs.dep }}-attempt-${{ github.run_attempt }}
           pull-request-number: ${{ steps.what.outputs.pr }}
           branch: ${{ steps.what.outputs.branch }}
           sha: ${{ steps.what.outputs.sha }}
@@ -115,7 +116,7 @@ jobs:
           workspace-id: ${{ vars.QAWOLF_WORKSPACE_ID }}
           environment: Staging
           deployment-url: https://wolf-pack-trivia-git-staging-bev-me.vercel.app
-          deployment-id: github-deployment-${{ steps.what.outputs.dep }}
+          deployment-id: github-deployment-${{ steps.what.outputs.dep }}-attempt-${{ github.run_attempt }}
           branch: staging
           sha: ${{ steps.what.outputs.sha }}
           changes: since-last-deploy
