@@ -84,7 +84,7 @@ export function nextStreak(streak: number, correct: boolean): number {
 
 export function scoreMessage(score: number, total: number): string {
   const ratio = total === 0 ? 0 : score / total;
-  if (ratio === 1) return "Alpha of the pack. A perfect round!";
+  if (ratio === 1) return "Leader of the pack. Ten for ten!";
   if (ratio >= 0.8) return "Top of the pack. Nicely done.";
   if (ratio >= 0.5) return "Solid pack member. Give it another howl.";
   return "Every pup starts somewhere. Try another round.";

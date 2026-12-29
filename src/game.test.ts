@@ -65,7 +65,7 @@ describe("scoring", () => {
   });
 
   it("picks a message by score band", () => {
-    expect(scoreMessage(10, 10)).toMatch(/Alpha/);
+    expect(scoreMessage(10, 10)).toMatch(/Leader of the pack/);
     expect(scoreMessage(8, 10)).toMatch(/Top of the pack/);
     expect(scoreMessage(5, 10)).toMatch(/Solid pack member/);
     expect(scoreMessage(4, 10)).toMatch(/Every pup/);
