@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  nextStreak,
   QUESTIONS,
   ROUND_SIZE,
   buildRound,
@@ -104,5 +105,17 @@ describe("best score", () => {
   it("works without storage", () => {
     expect(readBest(undefined)).toBe(0);
     expect(saveBest(undefined, 3, 0)).toBe(3);
+  });
+});
+
+describe("answer streak", () => {
+  it("goes up by one on a correct answer", () => {
+    expect(nextStreak(0, true)).toBe(1);
+    expect(nextStreak(4, true)).toBe(5);
+  });
+
+  it("goes back to 0 on a wrong answer", () => {
+    expect(nextStreak(4, false)).toBe(0);
+    expect(nextStreak(0, false)).toBe(0);
   });
 });
